@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Trideltonz AvioFinder</title>
+
+    <link rel="icon" href="logo.png">
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #081420;
+            color: #00ffcc;
+            text-align: center;
+            padding-top: 40px;
+        }
+
+        .box {
+            background: #102a43;
+            width: 500px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px #00ffcc;
+        }
+
+        .logo {
+            width: 220px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: white;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: none;
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: #00ffcc;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00ccaa;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <img src="logo.png" class="logo">
+
+        <h1>✈️ Trideltonz AvioFinder</h1>
+
+        <input id="code" placeholder="Enter Airline Code (e.g. AI)">
+
+        <br>
+
+        <button onclick="findAirline()">SEARCH</button>
+
+        <p id="result"></p>
+
+    </div>
+
+    <script>
+        const airlines = {
+            "AI": "Air India",
+            "6E": "IndiGo",
+            "UK": "Vistara",
+            "SG": "SpiceJet",
+            "EK": "Emirates",
+            "QR": "Qatar Airways",
+            "EY": "Etihad Airways",
+            "BA": "British Airways",
+            "LH": "Lufthansa",
+            "AF": "Air France",
+            "AA": "American Airlines",
+            "DL": "Delta Air Lines",
+            "UA": "United Airlines",
+            "SQ": "Singapore Airlines",
+            "CX": "Cathay Pacific",
+            "QF": "Qantas",
+            "TG": "Thai Airways",
+            "VS": "Virgin Atlantic",
+            "JL": "Japan Airlines",
+            "NH": "All Nippon Airways",
+            "TK": "Turkish Airlines",
+            "KL": "KLM",
+            "AC": "Air Canada",
+            "MH": "Malaysia Airlines",
+            "NZ": "Air New Zealand"
+        };
+
+        function findAirline() {
+            let code = document.getElementById("code").value.toUpperCase();
+
+            let result = airlines[code] || "Airline Not Found";
+
+            document.getElementById("result").innerText =
+                code + " = " + result;
+        }
+    </script>
+
+</body>
+
+</html>
